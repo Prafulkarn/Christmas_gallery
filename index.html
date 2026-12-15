@@ -272,6 +272,7 @@
     .delivery-gift[hidden] { display: none; }
     .delivery-gift:hover { filter: brightness(1.12); }
     .delivery-gift:focus-visible { outline: 2px solid #fff3d4; outline-offset: 4px; }
+    .delivery-gift.arrived { box-shadow: 0 0 48px #ffd978c4, 0 0 0 10px #ffdf8a22, inset 0 1px 9px #fff6d8; }
     #sleigh-sky.celebration { z-index: 3; }
 
     .photo-gallery-card {
@@ -651,7 +652,9 @@
       let musicUrl = "";
       let chimeContext = null;
       let journeyStartedAt = null;
+      let arrivedAt = null;
       let giftDelivered = false;
+      let giftGiven = false;
       let pendingBellIndex = -1;
       const photos = new Map();
       const bellButtons = new Map();
@@ -785,9 +788,12 @@
       generateButton.addEventListener("click", () => {
         if (!photos.size) return;
         journeyStartedAt = performance.now();
+        arrivedAt = null;
         giftDelivered = false;
+        giftGiven = false;
         arrivalTitle.textContent = "Santa is on his way with your gift…";
         deliveryGift.hidden = true;
+        deliveryGift.classList.remove("arrived");
         treeHint.hidden = true;
         bellLayer.hidden = true;
         arrival.hidden = false;
@@ -1093,9 +1099,9 @@
         canvas.height = Math.round(height * scale);
         ctx.setTransform(scale, 0, 0, scale, 0, 0);
 
-        const treeHeight = Math.min(height * .64, width * .72, 540);
+        const treeHeight = Math.min(height * .82, width * .9, 780);
         const treeWidth = treeHeight * .72;
-        const top = height * .12;
+        const top = height * .055;
         const center = width / 2;
         const treeBottom = top + treeHeight;
 
@@ -1348,178 +1354,460 @@
       }
 
       function drawReindeer(context, x, y, scale, time, phase) {
-        const gallop = Math.sin(time * .012 + phase) * 2;
+        const gallop = Math.sin(time * .012 + phase) * 2.2;
+        const bob = Math.sin(time * .012 + phase) * 0.8;
         context.save();
-        context.translate(x, y);
+        context.translate(x, y + bob);
         context.scale(scale, scale);
+        // Face left — the direction of travel, away from Santa/sleigh.
+        context.translate(34, 0);
+        context.scale(-1, 1);
+
+        context.strokeStyle = "#8a5633";
+        context.lineWidth = 1.2;
+        context.beginPath();
+        context.moveTo(4, 9);
+        context.lineTo(1, 7);
+        context.stroke();
+
+        const body = context.createLinearGradient(6, 6, 24, 16);
+        body.addColorStop(0, "#b67a49");
+        body.addColorStop(1, "#8a5630");
+        context.fillStyle = body;
+        context.beginPath();
+        context.ellipse(15, 11, 11.5, 5, -.08, 0, Math.PI * 2);
+        context.fill();
+        context.fillStyle = "#d7b48a";
+        context.beginPath();
+        context.ellipse(15.5, 12.5, 7.2, 2.6, -.08, 0, Math.PI * 2);
+        context.fill();
+
         context.fillStyle = "#a76b3d";
         context.beginPath();
-        context.ellipse(15, 11, 11, 4.5, -.08, 0, Math.PI * 2);
-        context.fill();
-        context.beginPath();
         context.moveTo(20, 12);
-        context.lineTo(24, 5);
-        context.lineTo(29, 4);
-        context.lineTo(29, 11);
+        context.lineTo(24, 4.5);
+        context.lineTo(30, 4);
+        context.lineTo(29, 11.5);
         context.closePath();
         context.fill();
+        context.fillStyle = "#ad7042";
         context.beginPath();
-        context.ellipse(29, 5, 4, 3.1, -.18, 0, Math.PI * 2);
+        context.ellipse(29.5, 5.2, 4.4, 3.2, -.18, 0, Math.PI * 2);
         context.fill();
-        context.fillStyle = "#d8a36e";
+        context.fillStyle = "#8f5a35";
         context.beginPath();
-        context.ellipse(32, 6, 2.3, 1.6, 0, 0, Math.PI * 2);
+        context.ellipse(26.5, 2.8, 1.6, 1, -.6, 0, Math.PI * 2);
         context.fill();
-        context.fillStyle = "#f36a56";
-        context.shadowColor = "#ff715d";
-        context.shadowBlur = 7;
+        context.fillStyle = "#deb487";
         context.beginPath();
-        context.arc(34, 5.5, 1.45, 0, Math.PI * 2);
+        context.ellipse(32.6, 6.2, 2.4, 1.7, 0, 0, Math.PI * 2);
+        context.fill();
+        context.fillStyle = "#2b1a12";
+        context.beginPath();
+        context.arc(28.5, 4.4, 0.55, 0, Math.PI * 2);
+        context.fill();
+
+        const isLead = phase === 0;
+        context.fillStyle = isLead ? "#ff5a4a" : "#c98a7a";
+        context.shadowColor = isLead ? "#ff6a5a" : "transparent";
+        context.shadowBlur = isLead ? 10 : 0;
+        context.beginPath();
+        context.arc(34.5, 5.8, 1.5, 0, Math.PI * 2);
         context.fill();
         context.shadowBlur = 0;
 
         context.strokeStyle = "#ead0a2";
-        context.lineWidth = 1.35;
+        context.lineWidth = 1.2;
         context.lineCap = "round";
         context.beginPath();
         context.moveTo(27, 2.5);
-        context.lineTo(25, -2);
-        context.lineTo(22, -4);
-        context.moveTo(25, -2);
-        context.lineTo(27, -5);
-        context.moveTo(29, 2.5);
-        context.lineTo(31, -2);
-        context.lineTo(34, -4);
-        context.moveTo(31, -2);
-        context.lineTo(30, -5);
+        context.lineTo(24.5, -2.5);
+        context.lineTo(21.5, -4.5);
+        context.moveTo(24.5, -2.5);
+        context.lineTo(26.8, -5.2);
+        context.moveTo(29.8, 2.3);
+        context.lineTo(31.8, -2.2);
+        context.lineTo(35, -4.2);
+        context.moveTo(31.8, -2.2);
+        context.lineTo(30.5, -5.2);
         context.stroke();
 
-        context.strokeStyle = "#744324";
-        context.lineWidth = 1.5;
-        context.beginPath();
-        context.moveTo(8, 14);
-        context.lineTo(7 + gallop, 19);
-        context.moveTo(14, 14);
-        context.lineTo(15 - gallop, 19);
-        context.moveTo(21, 14);
-        context.lineTo(22 + gallop, 19);
-        context.stroke();
         context.strokeStyle = "#e8c278";
-        context.lineWidth = 1;
+        context.lineWidth = 1.2;
         context.beginPath();
-        context.moveTo(19, 8);
-        context.lineTo(25, 7);
+        context.moveTo(20.5, 8.2);
+        context.lineTo(26, 7);
+        context.stroke();
+        context.fillStyle = isLead ? "#ffdd7a" : "#d95f5a";
+        context.beginPath();
+        context.arc(23.2, 8.2, 1, 0, Math.PI * 2);
+        context.fill();
+
+        context.strokeStyle = "#6d3f23";
+        context.lineWidth = 1.6;
+        context.lineCap = "round";
+        context.beginPath();
+        context.moveTo(8.5, 14.5);
+        context.lineTo(7 + gallop, 20);
+        context.moveTo(13.5, 14.5);
+        context.lineTo(14.5 - gallop, 20);
+        context.moveTo(19.5, 14.5);
+        context.lineTo(21 + gallop, 20);
+        context.moveTo(24, 14);
+        context.lineTo(25 - gallop * 0.8, 19.5);
+        context.stroke();
+        context.strokeStyle = "#3e2416";
+        context.lineWidth = 1.2;
+        context.beginPath();
+        context.moveTo(6.2 + gallop, 20); context.lineTo(8 + gallop, 20);
+        context.moveTo(13.8 - gallop, 20); context.lineTo(15.6 - gallop, 20);
+        context.moveTo(20.2 + gallop, 20); context.lineTo(22 + gallop, 20);
+        context.moveTo(24.2 - gallop * 0.8, 19.5); context.lineTo(26 - gallop * 0.8, 19.5);
         context.stroke();
         context.restore();
       }
 
       function drawFlyingSleigh(time) {
         sleighCtx.clearRect(0, 0, width, height);
-        const baseUnit = Math.max(.7, Math.min(1.35, width / 560));
+        const baseUnit = Math.max(.78, Math.min(1.7, width / 520));
         const celebrating = journeyStartedAt !== null;
-        const unit = baseUnit * (celebrating ? 1.65 : 1);
-        const groupWidth = 190 * unit;
+        const unit = baseUnit * (celebrating ? 2.05 : 1.1);
+        const groupWidth = 210 * unit;
         let x;
         let y;
         if (celebrating) {
           const progress = reducedMotion
             ? 1
-            : Math.min(1, Math.max(0, (time - journeyStartedAt) / 3400));
+            : Math.min(1, Math.max(0, (time - journeyStartedAt) / 4200));
           const eased = 1 - Math.pow(1 - progress, 3);
-          const targetX = (width - groupWidth) / 2;
-          x = width + 110 + (targetX - width - 110) * eased;
-          y = height * .23 + Math.sin(time * .004) * height * .018 * (1 - progress);
-          if (progress === 1 && !giftDelivered) {
-            giftDelivered = true;
-            arrivalTitle.textContent = "Santa brought you a gift full of memories!";
-            deliveryGift.hidden = false;
+          const targetX = Math.max(18, width * 0.5 - groupWidth * 0.45);
+          x = width + 140 + (targetX - width - 140) * eased;
+          const hover = Math.sin(time * .0022) * 4;
+          y = height * .2 + Math.sin(time * .0011) * 6 * (1 - eased) + hover * eased;
+          if (progress >= 1 && arrivedAt === null) {
+            arrivedAt = time;
+            arrivalTitle.textContent = "Santa is reaching out with your gift...";
           }
         } else {
-          const progress = reducedMotion ? .42 : (time % 15000) / 15000;
-          x = width + 80 - progress * (width + groupWidth + 160);
-          y = height * .19 + Math.sin(time * .0012) * height * .012;
+          const progress = reducedMotion ? .42 : (time % 16000) / 16000;
+          x = width + 100 - progress * (width + groupWidth + 200);
+          y = height * .17 + Math.sin(time * .0012) * height * .012;
         }
+
+        let giveProgress = 0;
+        if (arrivedAt !== null) {
+          giveProgress = reducedMotion ? 1 : Math.min(1, Math.max(0, (time - arrivedAt) / 1800));
+        }
+        const handReach = giveProgress > 0 ? (1 - Math.pow(1 - Math.min(1, giveProgress / 0.45), 2)) : 0;
+        const giftTravel = giveProgress > 0 ? Math.min(1, Math.max(0, (giveProgress - 0.2) / 0.8)) : 0;
+        const giftEase = 1 - Math.pow(1 - giftTravel, 3);
 
         sleighCtx.save();
         sleighCtx.translate(x, y);
         sleighCtx.scale(unit, unit);
-        sleighCtx.globalAlpha = .94;
+        sleighCtx.globalAlpha = .97;
 
-        const trail = sleighCtx.createLinearGradient(115, 10, 194, 10);
-        trail.addColorStop(0, "#ffe8a6bb");
+        const trail = sleighCtx.createLinearGradient(120, 10, 225, 10);
+        trail.addColorStop(0, "#ffe8a6cc");
         trail.addColorStop(1, "#ffe8a600");
         sleighCtx.strokeStyle = trail;
-        sleighCtx.lineWidth = 1.5;
+        sleighCtx.lineWidth = 1.8;
         sleighCtx.shadowColor = "#ffdb86";
-        sleighCtx.shadowBlur = 9;
+        sleighCtx.shadowBlur = 12;
         sleighCtx.beginPath();
-        sleighCtx.moveTo(111, 12);
-        sleighCtx.quadraticCurveTo(150, 2 + Math.sin(time * .003) * 3, 192, 11);
+        sleighCtx.moveTo(118, 12);
+        sleighCtx.quadraticCurveTo(165, 1 + Math.sin(time * .003) * 3, 220, 10);
         sleighCtx.stroke();
         sleighCtx.shadowBlur = 0;
 
-        drawReindeer(sleighCtx, 4, 2, .88, time, 0);
-        drawReindeer(sleighCtx, 36, 7, .72, time, 1.4);
+        drawReindeer(sleighCtx, 4, 2, .95, time, 0);
+        drawReindeer(sleighCtx, 40, 8, .78, time, 1.4);
 
         sleighCtx.strokeStyle = "#f3d37e";
+        sleighCtx.lineWidth = 1.2;
+        sleighCtx.beginPath();
+        sleighCtx.moveTo(70, 10);
+        sleighCtx.lineTo(86, 13);
+        sleighCtx.moveTo(69, 14);
+        sleighCtx.lineTo(84, 17);
+        sleighCtx.stroke();
+
+        const sleighBody = sleighCtx.createLinearGradient(80, 0, 130, 24);
+        sleighBody.addColorStop(0, "#b2333a");
+        sleighBody.addColorStop(.5, "#d94545");
+        sleighBody.addColorStop(1, "#8e2430");
+        sleighCtx.fillStyle = sleighBody;
+        sleighCtx.beginPath();
+        sleighCtx.moveTo(80, 13);
+        sleighCtx.quadraticCurveTo(82, 22, 96, 23);
+        sleighCtx.lineTo(122, 21);
+        sleighCtx.quadraticCurveTo(130, 18, 126, 11);
+        sleighCtx.quadraticCurveTo(118, 9, 106, 10);
+        sleighCtx.quadraticCurveTo(92, 9, 80, 13);
+        sleighCtx.closePath();
+        sleighCtx.fill();
+
+        sleighCtx.fillStyle = "#8f2f39";
+        sleighCtx.beginPath();
+        sleighCtx.ellipse(100, 10, 15, 7, -.18, Math.PI, Math.PI * 2);
+        sleighCtx.fill();
+
+        sleighCtx.strokeStyle = "#f4d184";
+        sleighCtx.lineWidth = 1.8;
+        sleighCtx.beginPath();
+        sleighCtx.moveTo(80, 13);
+        sleighCtx.quadraticCurveTo(82, 22, 96, 23);
+        sleighCtx.lineTo(122, 21);
+        sleighCtx.quadraticCurveTo(130, 18, 126, 11);
+        sleighCtx.stroke();
+
+        sleighCtx.lineCap = "round";
+        sleighCtx.beginPath();
+        sleighCtx.moveTo(78, 22);
+        sleighCtx.quadraticCurveTo(84, 29, 112, 26);
+        sleighCtx.quadraticCurveTo(130, 23, 132, 17);
+        sleighCtx.moveTo(90, 23);
+        sleighCtx.lineTo(90, 26);
+        sleighCtx.moveTo(114, 22);
+        sleighCtx.lineTo(114, 25.5);
+        sleighCtx.moveTo(78, 22);
+        sleighCtx.quadraticCurveTo(74, 21, 75, 17);
+        sleighCtx.stroke();
+
+        sleighCtx.fillStyle = "#7a4a2a";
+        sleighCtx.beginPath();
+        sleighCtx.ellipse(86, 5, 7.5, 8.5, -.3, 0, Math.PI * 2);
+        sleighCtx.fill();
+        sleighCtx.fillStyle = "#94603a";
+        sleighCtx.beginPath();
+        sleighCtx.ellipse(84.5, 3.5, 4.5, 4.5, -.2, Math.PI, Math.PI * 2);
+        sleighCtx.fill();
+        sleighCtx.strokeStyle = "#e6c57a";
         sleighCtx.lineWidth = 1;
         sleighCtx.beginPath();
-        sleighCtx.moveTo(65, 10);
-        sleighCtx.lineTo(82, 13);
-        sleighCtx.moveTo(64, 13);
-        sleighCtx.lineTo(80, 16);
+        sleighCtx.moveTo(82, -2);
+        sleighCtx.lineTo(89, -2);
         sleighCtx.stroke();
 
-        sleighCtx.fillStyle = "#8c3441";
+        sleighCtx.fillStyle = "#7a2b34";
         sleighCtx.beginPath();
-        sleighCtx.ellipse(89, 8, 8, 7, -.25, 0, Math.PI * 2);
+        sleighCtx.roundRect(101, 13, 5, 8, 1.5);
+        sleighCtx.roundRect(108, 13, 5, 8, 1.5);
         sleighCtx.fill();
-        sleighCtx.fillStyle = "#c83e3d";
+        sleighCtx.fillStyle = "#3a241b";
         sleighCtx.beginPath();
-        sleighCtx.moveTo(78, 12);
-        sleighCtx.quadraticCurveTo(79, 19, 91, 20);
-        sleighCtx.lineTo(108, 18);
-        sleighCtx.quadraticCurveTo(113, 15, 107, 12);
-        sleighCtx.closePath();
+        sleighCtx.ellipse(103.5, 22, 4.2, 2.2, 0, 0, Math.PI * 2);
+        sleighCtx.ellipse(111, 22, 4.2, 2.2, 0, 0, Math.PI * 2);
         sleighCtx.fill();
-        sleighCtx.strokeStyle = "#f4d184";
-        sleighCtx.lineWidth = 1.6;
+
+        const coat = sleighCtx.createLinearGradient(96, -2, 118, 16);
+        coat.addColorStop(0, "#e24a47");
+        coat.addColorStop(1, "#b92f36");
+        sleighCtx.fillStyle = coat;
         sleighCtx.beginPath();
-        sleighCtx.moveTo(78, 19);
-        sleighCtx.quadraticCurveTo(82, 25, 105, 22);
-        sleighCtx.quadraticCurveTo(114, 20, 111, 16);
+        sleighCtx.ellipse(105, 8, 10, 11, -.08, 0, Math.PI * 2);
+        sleighCtx.fill();
+
+        sleighCtx.strokeStyle = "#f7ead3";
+        sleighCtx.lineWidth = 2.2;
+        sleighCtx.beginPath();
+        sleighCtx.moveTo(99, 2);
+        sleighCtx.lineTo(101, 16);
+        sleighCtx.stroke();
+        sleighCtx.fillStyle = "#3d2a1f";
+        sleighCtx.fillRect(95.5, 10.5, 19, 3.2);
+        sleighCtx.strokeStyle = "#f5d06f";
+        sleighCtx.lineWidth = 1.1;
+        sleighCtx.strokeRect(103, 10.2, 4.2, 3.8);
+
+        const armWave = Math.sin(time * .004) * 1.5;
+        const reachOut = handReach * 10;
+        const reachUp = handReach * 4;
+        sleighCtx.strokeStyle = "#d84342";
+        sleighCtx.lineWidth = 3.2;
+        sleighCtx.lineCap = "round";
+        sleighCtx.beginPath();
+        sleighCtx.moveTo(112, 5);
+        sleighCtx.quadraticCurveTo(118 + reachOut * 0.5, 2 + armWave - reachUp * 0.3, 122 + reachOut, 4 - reachUp + armWave * 0.3);
+        sleighCtx.stroke();
+        sleighCtx.fillStyle = "#f2e7d2";
+        sleighCtx.beginPath();
+        sleighCtx.arc(122 + reachOut, 4 - reachUp + armWave * 0.3, 2.1, 0, Math.PI * 2);
+        sleighCtx.fill();
+
+        sleighCtx.strokeStyle = "#cc3f40";
+        sleighCtx.lineWidth = 3;
+        sleighCtx.beginPath();
+        sleighCtx.moveTo(97, 6);
+        sleighCtx.quadraticCurveTo(92, 10, 93, 14);
+        sleighCtx.stroke();
+        sleighCtx.fillStyle = "#f2e7d2";
+        sleighCtx.beginPath();
+        sleighCtx.arc(93, 14, 1.9, 0, Math.PI * 2);
+        sleighCtx.fill();
+
+        sleighCtx.fillStyle = "#f2cda7";
+        sleighCtx.beginPath();
+        sleighCtx.arc(104, -1.5, 5.2, 0, Math.PI * 2);
+        sleighCtx.fill();
+        sleighCtx.fillStyle = "#e8a4a0";
+        sleighCtx.globalAlpha = 0.55;
+        sleighCtx.beginPath();
+        sleighCtx.arc(101.4, -0.4, 1.2, 0, Math.PI * 2);
+        sleighCtx.arc(107, -0.3, 1.1, 0, Math.PI * 2);
+        sleighCtx.fill();
+        sleighCtx.globalAlpha = .97;
+        sleighCtx.fillStyle = "#2f241f";
+        sleighCtx.beginPath();
+        sleighCtx.arc(102.2, -2.4, 0.55, 0, Math.PI * 2);
+        sleighCtx.arc(105.8, -2.4, 0.55, 0, Math.PI * 2);
+        sleighCtx.fill();
+        sleighCtx.fillStyle = "#fff8ef";
+        sleighCtx.beginPath();
+        sleighCtx.arc(102.4, -2.6, 0.18, 0, Math.PI * 2);
+        sleighCtx.arc(106, -2.6, 0.18, 0, Math.PI * 2);
+        sleighCtx.fill();
+        sleighCtx.fillStyle = "#e8b090";
+        sleighCtx.beginPath();
+        sleighCtx.arc(104.2, -0.8, 0.9, 0, Math.PI * 2);
+        sleighCtx.fill();
+        sleighCtx.strokeStyle = "#8a4f45";
+        sleighCtx.lineWidth = 0.7;
+        sleighCtx.beginPath();
+        sleighCtx.arc(104.1, -0.4, 1.8, 0.15 * Math.PI, 0.85 * Math.PI);
         sleighCtx.stroke();
 
-        sleighCtx.fillStyle = "#c63b36";
+        sleighCtx.fillStyle = "#fff5e6";
         sleighCtx.beginPath();
-        sleighCtx.ellipse(99, 8, 5, 8, -.2, 0, Math.PI * 2);
-        sleighCtx.fill();
-        sleighCtx.fillStyle = "#f2c99f";
-        sleighCtx.beginPath();
-        sleighCtx.arc(99, 1, 4.3, 0, Math.PI * 2);
-        sleighCtx.fill();
-        sleighCtx.fillStyle = "#fff4df";
-        sleighCtx.beginPath();
-        sleighCtx.arc(99, 3.5, 4, 0, Math.PI);
-        sleighCtx.fill();
-        sleighCtx.fillStyle = "#d44238";
-        sleighCtx.beginPath();
-        sleighCtx.moveTo(94, -.5);
-        sleighCtx.lineTo(103, -.5);
-        sleighCtx.lineTo(98, -6);
+        sleighCtx.moveTo(98.8, -0.8);
+        sleighCtx.quadraticCurveTo(99.5, 5.5, 104.2, 7.8);
+        sleighCtx.quadraticCurveTo(109, 5.5, 109.8, -0.8);
+        sleighCtx.quadraticCurveTo(107.5, 2.5, 104.2, 2.8);
+        sleighCtx.quadraticCurveTo(101, 2.5, 98.8, -0.8);
         sleighCtx.closePath();
         sleighCtx.fill();
-        sleighCtx.fillStyle = "#f7e9ca";
         sleighCtx.beginPath();
-        sleighCtx.arc(98, -6, 1.5, 0, Math.PI * 2);
+        sleighCtx.ellipse(102.8, 0.6, 1.8, 0.8, -.2, 0, Math.PI * 2);
+        sleighCtx.ellipse(105.8, 0.6, 1.8, 0.8, .2, 0, Math.PI * 2);
         sleighCtx.fill();
+
+        sleighCtx.fillStyle = "#d94340";
+        sleighCtx.beginPath();
+        sleighCtx.moveTo(98.5, -3.2);
+        sleighCtx.lineTo(109.8, -3.2);
+        sleighCtx.quadraticCurveTo(108, -9.5, 103.5, -12);
+        sleighCtx.quadraticCurveTo(100.5, -9, 98.5, -3.2);
+        sleighCtx.closePath();
+        sleighCtx.fill();
+        sleighCtx.fillStyle = "#fff5e6";
+        sleighCtx.beginPath();
+        sleighCtx.roundRect(97.5, -4.2, 13.2, 2.8, 1.2);
+        sleighCtx.fill();
+        sleighCtx.beginPath();
+        sleighCtx.arc(103.5, -12.3, 1.8, 0, Math.PI * 2);
+        sleighCtx.fill();
+
         sleighCtx.restore();
+
+        if (arrivedAt !== null && !giftGiven) {
+          const handScreenX = x + (122 + reachOut) * unit;
+          const handScreenY = y + (4 - reachUp + armWave * 0.3) * unit;
+          const targetX = width * 0.5;
+          const bottomOffset = width <= 700 ? height * 0.17 : Math.min(Math.max(height * 0.22, 105), 190);
+          const targetY = height - bottomOffset - 50;
+          const giftX = handScreenX + (targetX - handScreenX) * giftEase;
+          const giftY = handScreenY + (targetY - handScreenY) * giftEase - Math.sin(giftEase * Math.PI) * 70;
+          const giftSize = 18 + 26 * giftEase;
+          const spin = (1 - giftEase) * Math.sin(time * .01) * 0.25;
+
+          if (giftTravel > 0.02 && giftTravel < 0.98) {
+            sleighCtx.save();
+            sleighCtx.globalAlpha = 0.5;
+            sleighCtx.strokeStyle = "#ffe8a8";
+            sleighCtx.lineWidth = 2;
+            sleighCtx.setLineDash([4, 6]);
+            sleighCtx.beginPath();
+            sleighCtx.moveTo(handScreenX, handScreenY);
+            sleighCtx.quadraticCurveTo((handScreenX + targetX) / 2, Math.min(handScreenY, targetY) - 90, giftX, giftY);
+            sleighCtx.stroke();
+            sleighCtx.setLineDash([]);
+            sleighCtx.restore();
+          }
+
+          sleighCtx.save();
+          sleighCtx.globalAlpha = 0.25 + 0.2 * Math.sin(time * .006);
+          const glow = sleighCtx.createRadialGradient(giftX, giftY, 2, giftX, giftY, giftSize * 2.2);
+          glow.addColorStop(0, "#fff2b8");
+          glow.addColorStop(1, "#fff2b800");
+          sleighCtx.fillStyle = glow;
+          sleighCtx.beginPath();
+          sleighCtx.arc(giftX, giftY, giftSize * 2.2, 0, Math.PI * 2);
+          sleighCtx.fill();
+          sleighCtx.restore();
+
+          sleighCtx.save();
+          sleighCtx.globalAlpha = Math.min(1, giveProgress / 0.15);
+          sleighCtx.translate(giftX, giftY);
+          sleighCtx.rotate(spin);
+          sleighCtx.shadowColor = "#ffd86a";
+          sleighCtx.shadowBlur = 18;
+          sleighCtx.fillStyle = "#d64545";
+          sleighCtx.fillRect(-giftSize / 2, -giftSize / 2, giftSize, giftSize);
+          sleighCtx.fillStyle = "#b8323d";
+          sleighCtx.fillRect(-giftSize / 2, -giftSize / 2, giftSize, giftSize * 0.28);
+          sleighCtx.shadowBlur = 0;
+          sleighCtx.fillStyle = "#f6d37a";
+          sleighCtx.fillRect(-giftSize * 0.12, -giftSize / 2, giftSize * 0.24, giftSize);
+          sleighCtx.fillRect(-giftSize / 2, -giftSize * 0.12, giftSize, giftSize * 0.24);
+          sleighCtx.strokeStyle = "#f6d37a";
+          sleighCtx.lineWidth = 2.2;
+          sleighCtx.beginPath();
+          sleighCtx.moveTo(0, -giftSize * 0.12);
+          sleighCtx.quadraticCurveTo(-giftSize * 0.45, -giftSize * 0.7, -giftSize * 0.1, -giftSize * 0.45);
+          sleighCtx.moveTo(0, -giftSize * 0.12);
+          sleighCtx.quadraticCurveTo(giftSize * 0.45, -giftSize * 0.7, giftSize * 0.1, -giftSize * 0.45);
+          sleighCtx.stroke();
+          sleighCtx.restore();
+
+          for (let i = 0; i < 5; i++) {
+            const a = time * 0.003 + i * Math.PI * 2 / 5;
+            const r = giftSize * 1.1 + Math.sin(time * 0.005 + i) * 4;
+            sleighCtx.fillStyle = "#fff3bf";
+            sleighCtx.globalAlpha = 0.5 + 0.4 * Math.sin(time * 0.006 + i);
+            sleighCtx.beginPath();
+            sleighCtx.arc(giftX + Math.cos(a) * r, giftY + Math.sin(a) * r, 1.8, 0, Math.PI * 2);
+            sleighCtx.fill();
+          }
+          sleighCtx.globalAlpha = 1;
+
+          if (giftTravel >= 1 && !giftGiven) {
+            giftGiven = true;
+            giftDelivered = true;
+            arrivalTitle.textContent = "Santa brought you a gift full of memories!";
+            deliveryGift.hidden = false;
+            deliveryGift.classList.add("arrived");
+          }
+        } else if (giftGiven) {
+          const targetX = width * 0.5;
+          const bottomOffset = width <= 700 ? height * 0.17 : Math.min(Math.max(height * 0.22, 105), 190);
+          const targetY = height - bottomOffset - 50;
+          sleighCtx.save();
+          sleighCtx.globalAlpha = 0.18 + 0.08 * Math.sin(time * .004);
+          const glow = sleighCtx.createRadialGradient(targetX, targetY, 2, targetX, targetY, 46);
+          glow.addColorStop(0, "#ffeaa0");
+          glow.addColorStop(1, "#ffeaa000");
+          sleighCtx.fillStyle = glow;
+          sleighCtx.beginPath();
+          sleighCtx.arc(targetX, targetY, 46, 0, Math.PI * 2);
+          sleighCtx.fill();
+          sleighCtx.restore();
+        }
       }
 
       function animate(time) {
-        const treeHeight = Math.min(height * .64, width * .72, 540);
+        const treeHeight = Math.min(height * .82, width * .9, 780);
         const treeWidth = treeHeight * .72;
-        const top = height * .12;
+        const top = height * .055;
         const cx = width / 2;
         const bottom = top + treeHeight;
         drawFlyingSleigh(time);
@@ -1536,7 +1824,7 @@
         ctx.globalAlpha = 1;
 
         drawGarlands(time, cx, top, treeWidth, treeHeight);
-        drawStar(time, cx, top + treeHeight * .045, 15);
+        drawStar(time, cx, top + treeHeight * .045, 24);
 
         for (const flake of snow) {
           ctx.globalAlpha = flake.opacity;
