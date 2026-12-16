@@ -212,14 +212,50 @@
     .santa { font: 62px/1.1 system-ui, sans-serif; animation: santa-wave 1.3s ease-in-out infinite; }
     .reveal-card h2 { margin-top: 9px; font-size: 29px; }
     .picker-copy { margin: 10px 0 17px; color: #d7e5ef; font: 13px/1.5 system-ui, sans-serif; }
-    .photo-input {
+    .photo-drop-zone {
+      position: relative;
       width: 100%;
-      padding: 14px;
+      padding: 18px 16px 14px;
       border: 1px dashed #ffe4a988;
       border-radius: 14px;
-      color: #e7edf4;
       background: #0716287a;
+      text-align: center;
+      transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .photo-drop-zone.dragover,
+    .photo-drop-zone:focus-within {
+      border-color: #ffe39f;
+      background: #163554b8;
+      box-shadow: 0 0 0 3px #ffe39f2a, 0 10px 28px #0006;
+      transform: translateY(-1px);
+    }
+    .photo-drop-main {
+      margin: 0;
+      color: #f3e7c6;
+      font: 600 15px/1.3 "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    }
+    .photo-drop-icon {
+      display: inline-block;
+      margin-right: 6px;
+      font-size: 18px;
+      vertical-align: -2px;
+    }
+    .photo-drop-sub {
+      margin: 5px 0 12px;
+      color: #c9d9e7;
+      font: 12px/1.4 system-ui, sans-serif;
+    }
+    .photo-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ffffff1f;
+      border-radius: 10px;
+      color: #e7edf4;
+      background: #0716288f;
       font: 12px system-ui, sans-serif;
+    }
+    .photo-drop-zone.dragover .photo-input {
+      border-color: #ffe4a966;
     }
     .photo-status { min-height: 18px; margin: 9px 0 0; color: #ffcfb4; font: 11px/1.4 system-ui, sans-serif; }
 
@@ -603,8 +639,12 @@
     <article class="reveal-card">
       <p class="eyebrow">Make this bell a little memory</p>
       <h2 id="photo-picker-title">Add a photo</h2>
-      <p class="picker-copy">Choose one or more pictures. They’ll be tucked into the bells, and your photos stay right here on your device.</p>
-      <input class="photo-input" id="photo-input" type="file" accept="image/*" multiple aria-label="Choose photos for your Christmas bells">
+      <p class="picker-copy">Choose one or more pictures, or drag and drop them here. They’ll be tucked into the bells, and your photos stay right here on your device.</p>
+      <div class="photo-drop-zone" id="photo-drop-zone">
+        <p class="photo-drop-main"><span class="photo-drop-icon" aria-hidden="true">🖼️</span>Drop photos here</p>
+        <p class="photo-drop-sub">or click to choose from your device</p>
+        <input class="photo-input" id="photo-input" type="file" accept="image/*" multiple aria-label="Choose photos for your Christmas bells">
+      </div>
       <p class="photo-status" id="photo-status" role="status" aria-live="polite"></p>
       <button class="close-button" id="close-santa" type="button">Back to the tree</button>
     </article>
@@ -670,6 +710,7 @@
       const santaDialog = document.querySelector("#santa-dialog");
       const photoPickerTitle = document.querySelector("#photo-picker-title");
       const photoInput = document.querySelector("#photo-input");
+      const photoDropZone = document.querySelector("#photo-drop-zone");
       const photoStatus = document.querySelector("#photo-status");
       const photoCountLabel = document.querySelector("#photo-count");
       const generateButton = document.querySelector("#generate-button");
@@ -724,6 +765,7 @@
           : "Add a photo to this bell";
         photoStatus.textContent = "";
         photoInput.value = "";
+        photoDropZone.classList.remove("dragover");
         santaDialog.hidden = false;
         photoInput.focus();
       }
@@ -743,8 +785,8 @@
         bell.setAttribute("aria-label", `Bell ${index + 1} has a photo. Click to change it.`);
       }
 
-      photoInput.addEventListener("change", () => {
-        const files = Array.from(photoInput.files || []).filter(file => !file.type || file.type.startsWith("image/"));
+      function handlePhotoFiles(fileList) {
+        const files = Array.from(fileList || []).filter(file => !file.type || file.type.startsWith("image/"));
         if (!files.length) {
           photoStatus.textContent = "Please choose image files.";
           photoInput.value = "";
@@ -768,19 +810,64 @@
 
         updatePhotoCount();
         photoStatus.textContent = count === 1 ? "Photo added to your bell." : `${count} photos tucked into the bells.`;
+        photoInput.value = "";
         santaDialog.hidden = true;
         const focusBell = bellButtons.get(pendingBellIndex);
         if (focusBell) focusBell.focus();
+      }
+
+      photoInput.addEventListener("change", () => {
+        handlePhotoFiles(photoInput.files);
+      });
+
+      function setDropActive(active) {
+        photoDropZone.classList.toggle("dragover", active);
+      }
+
+      ["dragenter", "dragover"].forEach(eventName => {
+        photoDropZone.addEventListener(eventName, event => {
+          event.preventDefault();
+          event.stopPropagation();
+          setDropActive(true);
+        });
+      });
+
+      ["dragleave", "dragend"].forEach(eventName => {
+        photoDropZone.addEventListener(eventName, event => {
+          event.preventDefault();
+          event.stopPropagation();
+          // Only clear when leaving the zone itself (not when moving over a child).
+          if (eventName === "dragleave" && photoDropZone.contains(event.relatedTarget)) return;
+          setDropActive(false);
+        });
+      });
+
+      photoDropZone.addEventListener("drop", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        setDropActive(false);
+        const files = event.dataTransfer && event.dataTransfer.files;
+        if (files && files.length) handlePhotoFiles(files);
+      });
+
+      // Prevent the browser from opening dropped files outside the drop zone.
+      ["dragover", "drop"].forEach(eventName => {
+        santaDialog.addEventListener(eventName, event => {
+          if (photoDropZone.contains(event.target)) return;
+          event.preventDefault();
+        });
       });
 
       document.querySelector("#close-santa").addEventListener("click", () => {
         santaDialog.hidden = true;
+        photoDropZone.classList.remove("dragover");
         if (pendingBellIndex >= 0) bellButtons.get(pendingBellIndex).focus();
       });
 
       santaDialog.addEventListener("click", event => {
         if (event.target === santaDialog) {
           santaDialog.hidden = true;
+          photoDropZone.classList.remove("dragover");
           if (pendingBellIndex >= 0) bellButtons.get(pendingBellIndex).focus();
         }
       });
@@ -989,6 +1076,7 @@
             closeGallery();
           } else if (!santaDialog.hidden) {
             santaDialog.hidden = true;
+            photoDropZone.classList.remove("dragover");
             if (pendingBellIndex >= 0) bellButtons.get(pendingBellIndex).focus();
           }
           return;
