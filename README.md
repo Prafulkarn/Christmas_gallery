@@ -10,6 +10,7 @@ An interactive, privacy-friendly Christmas experience built with vanilla HTML, C
 - Optional local music upload
 - Bell chimes and Santa's surprise delivery experience
 - Responsive layout and reduced-motion support
+- Start over to revise photos without reloading
 - Photos and music remain on the user's device
 
 ## Live Demo
@@ -25,7 +26,7 @@ Open `index.html` directly in a browser.
 For a local server:
 
 ```powershell
-cd "C:\Users\Dell\Desktop\christmas"
+# From this project's folder:
 python -m http.server 8000
 ```
 
@@ -38,6 +39,7 @@ Then visit `http://localhost:8000`.
 3. Add an optional music file.
 4. Select **Generate Santa's surprise**.
 5. Open the gift to view the photo slideshow.
+6. Use **Start over** in the gallery to revise photos without reloading.
 
 All selected photos and audio are processed locally using browser APIs. The project does not upload or store them on a server.
 
