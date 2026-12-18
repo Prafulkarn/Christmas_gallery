@@ -566,6 +566,228 @@
 
     .gallery-actions .close-button { margin-top: 0; }
 
+    .intro-screen {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 50% 76%, rgba(245, 205, 126, .14), transparent 28%),
+        linear-gradient(160deg, rgba(4, 12, 25, .36), rgba(3, 8, 16, .88));
+      backdrop-filter: blur(7px);
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+    .intro-screen.leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro-card {
+      width: min(680px, 100%);
+      text-align: center;
+      animation: intro-arrive 1.1s cubic-bezier(.16, 1, .3, 1) both;
+    }
+    .intro-mark {
+      margin-bottom: 18px;
+      color: #f6dca3;
+      font: 600 11px/1.4 system-ui, sans-serif;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+    }
+    .intro-card h1 {
+      max-width: 650px;
+      margin: 0 auto 18px;
+      color: #fff5dc;
+      font: 600 clamp(38px, 7vw, 74px)/.98 Georgia, "Times New Roman", serif;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+      text-shadow: 0 12px 40px #000a;
+    }
+    .intro-card p {
+      max-width: 520px;
+      margin: 0 auto 28px;
+      color: #d8e3ec;
+      font: 15px/1.7 system-ui, sans-serif;
+    }
+    .intro-button {
+      min-height: 52px;
+      padding: 0 24px;
+      border: 1px solid #fff0bd;
+      border-radius: 999px;
+      color: #17233a;
+      background: linear-gradient(135deg, #fff1c1, #dfad58);
+      box-shadow: 0 14px 45px #d6ad5d38;
+      font: 700 13px system-ui, sans-serif;
+      letter-spacing: .02em;
+      cursor: pointer;
+    }
+    .intro-button:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+    .intro-button:hover { filter: brightness(1.07); transform: translateY(-2px); }
+
+    .hint-actions { display: flex; gap: 8px; align-items: stretch; }
+    .secondary-button {
+      min-height: 43px;
+      padding: 0 13px;
+      border: 1px solid #ffffff38;
+      border-radius: 11px;
+      color: #edf3f7;
+      background: #ffffff10;
+      font: 600 12px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .secondary-button:hover { background: #ffffff18; }
+
+    .photo-manager {
+      margin: 14px 0;
+      text-align: left;
+    }
+    .photo-manager-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .photo-manager-header strong { color: #f3e8c8; font: 600 12px system-ui, sans-serif; }
+    .photo-manager-header span { color: #bdcbd9; font: 11px system-ui, sans-serif; }
+    .photo-collection {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(54px, 1fr));
+      gap: 8px;
+      max-height: 154px;
+      overflow: auto;
+      padding: 2px;
+    }
+    .collection-photo {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 1px solid #ffe4a966;
+      border-radius: 10px;
+      background: #071628;
+    }
+    .collection-photo img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .collection-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 1px solid #ffffff55;
+      border-radius: 50%;
+      color: white;
+      background: #071629dd;
+      cursor: pointer;
+    }
+
+    .personalization {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+      text-align: left;
+    }
+    .personalization label,
+    .memory-editor label {
+      display: grid;
+      gap: 5px;
+      color: #dbe6ef;
+      font: 11px/1.2 system-ui, sans-serif;
+    }
+    .personalization input,
+    .personalization textarea,
+    .memory-editor input,
+    .memory-editor textarea {
+      width: 100%;
+      border: 1px solid #ffffff26;
+      border-radius: 9px;
+      color: #f4f6f8;
+      background: #071629a8;
+      padding: 9px 10px;
+      font: 12px/1.4 system-ui, sans-serif;
+      resize: vertical;
+    }
+    .personalization textarea { grid-column: 1 / -1; min-height: 58px; }
+    .picker-actions { display: flex; justify-content: center; gap: 8px; }
+    .remove-bell { color: #ffd8ca; border-color: #ff9e8238; }
+
+    .gallery-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 8px 0 0;
+    }
+    .view-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid #ffffff1f;
+      border-radius: 999px;
+      background: #07162999;
+    }
+    .view-switch button {
+      min-height: 32px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 999px;
+      color: #bac9d6;
+      background: transparent;
+      font: 600 11px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .view-switch button.active { color: #17233a; background: #f2d48f; }
+    .export-button { min-height: 36px; padding: 0 12px; }
+    .photo-gallery-card.album-mode .slideshow-stage {
+      height: auto;
+      min-height: 280px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 16px;
+      overflow: auto;
+    }
+    .photo-gallery-card.album-mode .slide {
+      position: relative;
+      inset: auto;
+      height: 190px;
+      opacity: 1;
+      transform: none;
+      border: 8px solid #fff1cf;
+      border-bottom-width: 30px;
+      border-radius: 3px;
+      background: #fff;
+      box-shadow: 0 12px 28px #0008;
+      pointer-events: auto;
+    }
+    .photo-gallery-card.album-mode .slide { display: none !important; }
+    .photo-gallery-card.album-mode .slide-image-wrap,
+    .photo-gallery-card.album-mode .slide-overlay,
+    .photo-gallery-card.album-mode .slide-sparkle,
+    .photo-gallery-card.album-mode .slide-frame,
+    .photo-gallery-card.album-mode .slide-nav,
+    .photo-gallery-card.album-mode .slideshow-snow,
+    .photo-gallery-card.album-mode .slide-caption { display: none; }
+    .photo-gallery-card.album-mode .slideshow-controls { display: none; }
+    .album-card img { width: 100%; height: 100%; object-fit: cover; }
+    .album-card-caption {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: -24px;
+      overflow: hidden;
+      color: #5d4c38;
+      font: 10px/1 Georgia, serif;
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @keyframes intro-arrive {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     @keyframes tree-zoom {
       from { transform: scale(.84); }
       to { transform: scale(1.12); }
@@ -630,6 +852,9 @@
       .slide-nav.next { right: 8px; }
       .slide-caption { padding: 38px 16px 16px; font-size: 14px; }
       .slideshow-controls { flex-wrap: wrap; justify-content: center; padding: 10px 10px; }
+      .photo-gallery-card.album-mode .slideshow-stage { grid-template-columns: repeat(2, 1fr); }
+      .personalization { grid-template-columns: 1fr; }
+      .personalization textarea { grid-column: auto; }
       .playback-button { min-width: 84px; }
       .slide-counter { order: 3; width: 100%; text-align: center; }
       .delivery-gift { bottom: 17vh; }
@@ -637,6 +862,14 @@
   </style>
 </head>
 <body>
+  <section class="intro-screen" id="intro-screen" aria-labelledby="intro-title">
+    <div class="intro-card">
+      <div class="intro-mark">A Little Christmas Magic</div>
+      <h1 id="intro-title">Every picture tells a little Christmas story.</h1>
+      <p>Bring your favourite memories to the Christmas tree and let Santa turn them into something magical.</p>
+      <button class="intro-button" id="begin-magic" type="button">Begin the Magic</button>
+    </div>
+  </section>
   <canvas id="sleigh-sky" aria-hidden="true"></canvas>
   <canvas id="winter" aria-label="A glowing Christmas tree beneath falling snow"></canvas>
   <div class="tree-bells" id="tree-bells" role="group" aria-label="Ring a bell to meet Santa"></div>
@@ -644,11 +877,14 @@
     <div class="gallery-instructions">Tap a bell to upload your pictures
       <span class="photo-count" id="photo-count" aria-live="polite">No photos added yet</span>
     </div>
-    <button class="primary-button" id="generate-button" type="button" disabled>Generate Santa’s surprise ✨</button>
+    <div class="hint-actions">
+      <button class="secondary-button" id="manage-photos" type="button">Add photos</button>
+      <button class="primary-button" id="generate-button" type="button" disabled>Send to Santa ✨</button>
+    </div>
   </div>
   <aside class="music-control" aria-label="Optional music">
     <label for="music-file">♫ Your music</label>
-    <input id="music-file" type="file" accept="audio/*" aria-label="Choose a music file you have permission to use">
+    <input id="music-file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.mp4,.webm" aria-label="Choose an audio file from your device">
     <button class="music-button" id="music-toggle" type="button" disabled>Play</button>
     <span class="music-status" id="music-status" role="status" aria-live="polite"></span>
   </aside>
@@ -659,11 +895,32 @@
       <p class="picker-copy">Choose one or more pictures, or drag and drop them here. They’ll be tucked into the bells, and your photos stay right here on your device.</p>
       <label class="photo-drop-zone" id="photo-drop-zone" for="photo-input">
         <span class="photo-drop-main"><span class="photo-drop-icon" aria-hidden="true">🖼️</span>Drop photos here</span>
-        <span class="photo-drop-sub">or click to choose from your device</span>
+        <span class="photo-drop-sub">or click to choose from your device · JPG, PNG, WEBP or GIF, up to 12 MB each</span>
         <input class="photo-input" id="photo-input" type="file" accept="image/*" multiple aria-label="Choose photos for your Christmas bells">
       </label>
       <p class="photo-status" id="photo-status" role="status" aria-live="polite"></p>
-      <button class="close-button" id="close-santa" type="button">Back to the tree</button>
+      <div class="photo-manager">
+        <div class="photo-manager-header">
+          <strong>Extra memories</strong>
+          <span id="collection-count">0 photos</span>
+        </div>
+        <div class="photo-collection" id="photo-collection" aria-live="polite"></div>
+      </div>
+      <div class="personalization">
+        <label>Recipient
+          <input id="recipient-name" type="text" maxlength="60" placeholder="Someone special">
+        </label>
+        <label>From
+          <input id="sender-name" type="text" maxlength="60" placeholder="With love">
+        </label>
+        <label>Opening greeting
+          <textarea id="opening-message" maxlength="180" placeholder="A little Christmas magic is coming to you…"></textarea>
+        </label>
+      </div>
+      <div class="picker-actions">
+        <button class="close-button remove-bell" id="remove-bell" type="button" hidden>Remove bell photo</button>
+        <button class="close-button" id="close-santa" type="button">Done, decorate the tree</button>
+      </div>
     </article>
   </section>
   <section class="arrival" id="arrival" aria-live="polite" hidden>
@@ -675,6 +932,14 @@
       <div class="santa" aria-hidden="true">🎅</div>
       <p class="eyebrow gallery-heading">A little gift from Santa</p>
       <h2 class="gallery-heading" id="gallery-title">Your Christmas memories</h2>
+      <p id="gallery-greeting" class="picker-copy"></p>
+      <div class="gallery-toolbar">
+        <div class="view-switch" aria-label="Presentation style">
+          <button class="active" id="cinematic-view" type="button" aria-pressed="true">Cinematic</button>
+          <button id="album-view" type="button" aria-pressed="false">Memory wall</button>
+        </div>
+        <button class="secondary-button export-button" id="export-card" type="button">Download greeting card</button>
+      </div>
       <div class="slideshow" aria-label="Christmas photo slideshow">
         <div class="slideshow-stage" id="slideshow-stage">
           <div class="slide-frame" aria-hidden="true"></div>
@@ -717,6 +982,7 @@
       let pendingBellIndex = -1;
       let resizeFrame = null;
       const photos = new Map();
+      const photoCollection = [];
       const bellButtons = new Map();
       const slideEntries = [];
       let currentSlide = 0;
@@ -751,6 +1017,15 @@
       const musicStatus = document.querySelector("#music-status");
       const musicControl = document.querySelector(".music-control");
       const startOverButton = document.querySelector("#start-over");
+      const introScreen = document.querySelector("#intro-screen");
+      const beginMagic = document.querySelector("#begin-magic");
+      const managePhotos = document.querySelector("#manage-photos");
+      const photoCollectionElement = document.querySelector("#photo-collection");
+      const collectionCount = document.querySelector("#collection-count");
+      const removeBellButton = document.querySelector("#remove-bell");
+      const recipientName = document.querySelector("#recipient-name");
+      const senderName = document.querySelector("#sender-name");
+      const openingMessage = document.querySelector("#opening-message");
 
       function seededRandom(seed) {
         let value = seed >>> 0;
@@ -810,11 +1085,38 @@
       }
 
       function updatePhotoCount() {
-        const count = photos.size;
+        const count = photos.size + photoCollection.length;
         photoCountLabel.textContent = count
-          ? `${count} ${count === 1 ? "photo" : "photos"} tucked into the bells`
+          ? `${photos.size}/10 on the tree · ${photoCollection.length} extra`
           : "No photos added yet";
         generateButton.disabled = count === 0;
+      }
+
+      function renderPhotoCollection() {
+        photoCollectionElement.replaceChildren();
+        collectionCount.textContent = `${photoCollection.length} ${photoCollection.length === 1 ? "photo" : "photos"}`;
+        photoCollection.forEach((photo, index) => {
+          const item = document.createElement("div");
+          item.className = "collection-photo";
+          const image = document.createElement("img");
+          image.src = photo.url;
+          image.alt = `Memory photo ${index + 1}`;
+          image.loading = "lazy";
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "collection-remove";
+          remove.textContent = "×";
+          remove.setAttribute("aria-label", `Remove memory photo ${index + 1}`);
+          remove.addEventListener("click", () => {
+            if (!confirm("Remove this photograph from your memory collection?")) return;
+            URL.revokeObjectURL(photo.url);
+            photoCollection.splice(index, 1);
+            renderPhotoCollection();
+            updatePhotoCount();
+          });
+          item.append(image, remove);
+          photoCollectionElement.append(item);
+        });
       }
 
       function inviteSanta(event) {
@@ -826,6 +1128,7 @@
         photoStatus.textContent = "";
         photoInput.value = "";
         photoDropZone.classList.remove("dragover");
+        removeBellButton.hidden = !photos.has(pendingBellIndex);
         santaDialog.hidden = false;
         updateModalInert();
         photoInput.focus();
@@ -853,37 +1156,43 @@
         if (pendingBellIndex >= 0) {
           const bell = bellButtons.get(pendingBellIndex);
           if (bell) bell.focus();
+        } else {
+          managePhotos.focus();
         }
       }
 
       function handlePhotoFiles(fileList) {
-        if (pendingBellIndex < 0) return;
-        const files = Array.from(fileList || []).filter(file => !file.type || file.type.startsWith("image/"));
+        const supportedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+        const selectedFiles = Array.from(fileList || []);
+        const files = selectedFiles.filter(file => {
+          const supported = supportedTypes.includes(file.type) || (!file.type && /\.(jpe?g|png|webp|gif)$/i.test(file.name));
+          return supported && file.size <= 12 * 1024 * 1024;
+        });
         if (!files.length) {
-          photoStatus.textContent = "Please choose image files.";
+          photoStatus.textContent = "Please choose JPG, PNG, WEBP or GIF images under 12 MB.";
           photoInput.value = "";
           return;
         }
-
-        // Place the first photo on the clicked bell, then fill empty bells in order.
-        const order = [pendingBellIndex];
+        const order = pendingBellIndex >= 0 ? [pendingBellIndex] : [];
         for (let i = 0; i < 10; i++) {
           if (i !== pendingBellIndex && !photos.has(i)) order.push(i);
         }
-        // If there are still files left (all bells filled), overwrite in order starting at pending.
-        for (let i = 0; i < 10; i++) {
-          if (i !== pendingBellIndex && photos.has(i)) order.push(i);
-        }
+        const bellCount = Math.min(files.length, order.length);
+        for (let i = 0; i < bellCount; i++) setBellPhoto(order[i], files[i]);
 
-        const count = Math.min(files.length, order.length);
-        for (let i = 0; i < count; i++) {
-          setBellPhoto(order[i], files[i]);
-        }
-
+        const extraFiles = files.slice(bellCount);
+        extraFiles.forEach(file => {
+          photoCollection.push({ file, url: URL.createObjectURL(file), caption: "", date: "", title: "" });
+        });
+        renderPhotoCollection();
         updatePhotoCount();
-        photoStatus.textContent = count === 1 ? "Photo added to your bell." : `${count} photos tucked into the bells.`;
+        const summary = [];
+        if (bellCount) summary.push(`${bellCount} added to ${bellCount === 1 ? "a tree bell" : "the tree bells"}`);
+        if (extraFiles.length) summary.push(`${extraFiles.length} saved as extra memories for Santa`);
+        if (selectedFiles.length !== files.length) summary.push(`${selectedFiles.length - files.length} unsupported or oversized file(s) skipped`);
+        photoStatus.textContent = `${summary.join("; ")}.`;
         photoInput.value = "";
-        closeSanta();
+        if (pendingBellIndex >= 0) closeSanta();
       }
 
       photoInput.addEventListener("change", () => {
@@ -930,12 +1239,46 @@
 
       document.querySelector("#close-santa").addEventListener("click", closeSanta);
 
+      beginMagic.addEventListener("click", () => {
+        introScreen.classList.add("leaving");
+        setTimeout(() => {
+          introScreen.hidden = true;
+          bellButtons.values().next().value?.focus();
+        }, reducedMotion ? 0 : 650);
+      });
+
+      managePhotos.addEventListener("click", () => {
+        pendingBellIndex = -1;
+        photoPickerTitle.textContent = "Add photos to your Christmas tree";
+        photoStatus.textContent = "Your first ten photos fill empty bells. Any others join the album as extra memories.";
+        removeBellButton.hidden = true;
+        renderPhotoCollection();
+        santaDialog.hidden = false;
+        updateModalInert();
+        photoInput.focus();
+      });
+
+      removeBellButton.addEventListener("click", () => {
+        if (pendingBellIndex < 0 || !photos.has(pendingBellIndex)) return;
+        if (!confirm("Remove the photograph from this Christmas bell?")) return;
+        const photo = photos.get(pendingBellIndex);
+        URL.revokeObjectURL(photo.url);
+        photos.delete(pendingBellIndex);
+        const bell = bellButtons.get(pendingBellIndex);
+        bell.replaceChildren();
+        bell.classList.remove("has-photo");
+        bell.textContent = "🔔";
+        bell.setAttribute("aria-label", `Bell ${pendingBellIndex + 1}. Empty. Click to add a photo.`);
+        updatePhotoCount();
+        closeSanta();
+      });
+
       santaDialog.addEventListener("click", event => {
         if (event.target === santaDialog) closeSanta();
       });
 
       generateButton.addEventListener("click", () => {
-        if (!photos.size) return;
+        if (!photos.size && !photoCollection.length) return;
         journeyStartedAt = performance.now();
         arrivedAt = null;
         giftGiven = false;
@@ -980,14 +1323,25 @@
           "Made brighter by Christmas sparkle",
           "A cozy memory to treasure"
         ];
-        return Array.from(photos.entries())
+        const bellItems = Array.from(photos.entries())
           .sort((a, b) => a[0] - b[0])
           .map(([bellIndex, photo], index) => ({
             bellIndex,
             photo,
-            caption: `Christmas memory ${index + 1}`,
+            caption: photo.caption || `Christmas memory ${index + 1}`,
+            title: photo.title || "",
+            date: photo.date || "",
             note: notes[index % notes.length]
           }));
+        const collectionItems = photoCollection.map((photo, index) => ({
+          bellIndex: -1,
+          photo,
+          caption: photo.caption || `Christmas memory ${bellItems.length + index + 1}`,
+          title: photo.title || "",
+          date: photo.date || "",
+          note: notes[(bellItems.length + index) % notes.length]
+        }));
+        return [...bellItems, ...collectionItems];
       }
 
       function stopSlideshowTimer() {
@@ -1055,7 +1409,7 @@
           imageWrap.className = "slide-image-wrap";
           const image = document.createElement("img");
           image.src = item.photo.url;
-          image.alt = `Christmas memory ${index + 1}`;
+          image.alt = item.title ? `${item.title}${item.date ? ` — ${item.date}` : ""}` : `Christmas memory ${index + 1}`;
           image.decoding = "async";
           image.draggable = false;
           image.loading = index < 2 ? "eager" : "lazy";
@@ -1066,9 +1420,9 @@
 
           const caption = document.createElement("figcaption");
           caption.className = "slide-caption";
-          caption.append(document.createTextNode(item.caption));
+          caption.append(document.createTextNode(item.title || item.caption));
           const note = document.createElement("small");
-          note.textContent = item.note;
+          note.textContent = item.date || item.note;
           caption.append(note);
 
           // Sparkles for Christmas magic
@@ -1115,6 +1469,14 @@
         photoGallery.hidden = false;
         updateModalInert();
         buildSlideshow();
+        const recipient = recipientName.value.trim();
+        const sender = senderName.value.trim();
+        const opening = openingMessage.value.trim();
+        const greeting = document.querySelector("#gallery-greeting");
+        greeting.textContent = opening
+          ? (recipient ? `Dear ${recipient}, ${opening}` : opening)
+          : (recipient ? `Dear ${recipient}, Santa has brought you a little collection of memories.` : "Santa has brought you a little collection of memories.");
+        if (sender) greeting.textContent += ` · From ${sender}`;
         // Ensure layout is settled before sizing the snow canvas.
         requestAnimationFrame(() => resizeSlideshowSnow());
         document.querySelector("#close-gallery").focus();
@@ -1155,6 +1517,94 @@
       }, { passive: true });
 
       document.querySelector("#close-gallery").addEventListener("click", closeGallery);
+      const cinematicView = document.querySelector("#cinematic-view");
+      const albumView = document.querySelector("#album-view");
+      function setPresentationMode(mode) {
+        const album = mode === "album";
+        photoGallery.querySelector(".photo-gallery-card").classList.toggle("album-mode", album);
+        cinematicView.classList.toggle("active", !album);
+        albumView.classList.toggle("active", album);
+        cinematicView.setAttribute("aria-pressed", String(!album));
+        albumView.setAttribute("aria-pressed", String(album));
+        stopSlideSnow();
+        if (album) {
+          const stage = slideshowStage;
+          stage.querySelectorAll(".album-card").forEach(node => node.remove());
+          slideEntries.forEach((item, index) => {
+            const card = document.createElement("div");
+            card.className = "album-card";
+            const image = document.createElement("img");
+            image.src = item.photo.url;
+            image.alt = item.caption;
+            image.loading = "lazy";
+            const caption = document.createElement("span");
+            caption.className = "album-card-caption";
+            caption.textContent = item.caption;
+            card.append(image, caption);
+            stage.append(card);
+          });
+        } else {
+          slideshowStage.querySelectorAll(".album-card").forEach(node => node.remove());
+          resizeSlideshowSnow();
+        }
+      }
+      cinematicView.addEventListener("click", () => setPresentationMode("cinematic"));
+      albumView.addEventListener("click", () => setPresentationMode("album"));
+
+      document.querySelector("#export-card").addEventListener("click", async () => {
+        if (!slideEntries.length) return;
+        const canvas = document.createElement("canvas");
+        canvas.width = 1200;
+        canvas.height = 800;
+        const context = canvas.getContext("2d");
+        const gradient = context.createLinearGradient(0, 0, 1200, 800);
+        gradient.addColorStop(0, "#08182b");
+        gradient.addColorStop(1, "#183d52");
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, 1200, 800);
+        context.fillStyle = "#f4d9a0";
+        context.font = "700 28px Georgia";
+        context.textAlign = "center";
+        context.fillText("A LITTLE CHRISTMAS MAGIC", 600, 80);
+        const greeting = document.querySelector("#gallery-greeting").textContent;
+        context.fillStyle = "#fff4dc";
+        context.font = "42px Georgia";
+        context.fillText(greeting.slice(0, 76), 600, 150);
+
+        const image = await new Promise(resolve => {
+          const photograph = new Image();
+          photograph.onload = () => resolve(photograph);
+          photograph.onerror = () => resolve(null);
+          photograph.src = slideEntries[0].photo.url;
+        });
+        if (image) {
+          const frame = { x: 250, y: 210, w: 700, h: 430 };
+          context.fillStyle = "#fff1cf";
+          context.fillRect(frame.x - 16, frame.y - 16, frame.w + 32, frame.h + 32);
+          const scale = Math.min(frame.w / image.naturalWidth, frame.h / image.naturalHeight);
+          const dw = image.naturalWidth * scale;
+          const dh = image.naturalHeight * scale;
+          context.drawImage(image, frame.x + (frame.w - dw) / 2, frame.y + (frame.h - dh) / 2, dw, dh);
+        }
+        canvas.toBlob(async blob => {
+          if (!blob) return;
+          const file = new File([blob], "christmas-memories-greeting-card.png", { type: "image/png" });
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({ files: [file], title: "A Little Christmas Magic" });
+              return;
+            } catch (error) {
+              if (error.name === "AbortError") return;
+            }
+          }
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = file.name;
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }, "image/png");
+      });
       photoGallery.addEventListener("click", event => {
         if (event.target === photoGallery) closeGallery();
       });
@@ -1181,12 +1631,30 @@
       musicFile.addEventListener("change", () => {
         const file = musicFile.files && musicFile.files[0];
         if (!file) return;
+        if (!file.size) {
+          musicStatus.textContent = "That file is empty. Choose another audio file.";
+          musicToggle.disabled = true;
+          return;
+        }
+        musicPlayer.pause();
         if (musicUrl) URL.revokeObjectURL(musicUrl);
         musicUrl = URL.createObjectURL(file);
         musicPlayer.src = musicUrl;
+        musicPlayer.load();
         musicToggle.disabled = false;
         musicToggle.textContent = "Play";
-        musicStatus.textContent = "";
+        musicStatus.textContent = "Checking audio…";
+        musicFile.title = file.name;
+      });
+
+      musicPlayer.addEventListener("canplay", () => {
+        musicStatus.textContent = "Ready to play.";
+      });
+
+      musicPlayer.addEventListener("error", () => {
+        musicStatus.textContent = "This file could not be read as audio. Try MP3, M4A, WAV or OGG.";
+        musicToggle.disabled = true;
+        musicToggle.textContent = "Play";
       });
 
       musicToggle.addEventListener("click", async () => {
@@ -1211,6 +1679,7 @@
       window.addEventListener("beforeunload", () => {
         if (musicUrl) URL.revokeObjectURL(musicUrl);
         for (const photo of photos.values()) URL.revokeObjectURL(photo.url);
+        for (const photo of photoCollection) URL.revokeObjectURL(photo.url);
       });
 
       function resizeSlideshowSnow() {
