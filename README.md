@@ -22,7 +22,7 @@ The bundled synthesizer recording of Jingle Bells is by Pracchia-78 and is marke
 
 ## Live Demo
 
-After enabling GitHub Pages, visit:
+The project is hosted on GitHub Pages:
 
 <https://prafulkarn.github.io/Christmas_gallery/>
 
@@ -52,10 +52,6 @@ Uploaded photos are processed locally using browser APIs and are never uploaded.
 
 ## Deployment
 
-The project can be hosted directly with GitHub Pages:
+GitHub Pages is configured to publish the repository root from the `main` branch. Changes pushed to `main` are published automatically.
 
-1. Open the repository on GitHub.
-2. Go to **Settings** > **Pages**.
-3. Set **Source** to **Deploy from a branch**.
-4. Select the `main` branch and `/ (root)` folder.
-5. Select **Save**.
+To change the publishing source, open the repository's **Settings** > **Pages** page, select **Deploy from a branch**, then choose the branch and folder to publish.
