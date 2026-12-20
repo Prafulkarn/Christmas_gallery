@@ -9,13 +9,16 @@ An interactive, privacy-friendly Christmas experience built with vanilla HTML, C
 - Add photos in one batch to fill empty tree bells; overflow photos are included as extra album memories
 - Personalized recipient, sender and opening greeting
 - Cinematic slideshow or Polaroid-style memory wall
-- Local PNG greeting-card download and supported native file sharing
+- Previewable Christmas-themed PNG collages containing all uploaded photos, with per-photo crop, zoom and rotation controls
+- Downloadable slideshow videos with the bundled Santa music
 - Photo slideshow with navigation and automatic playback
-- Optional local music upload
+- Bundled Jingle Bells background music with a prominent Play/Pause control
 - Bell chimes and Santa's surprise delivery experience
 - Responsive layout and reduced-motion support
 - Start over to revise photos without reloading
-- Photos and music remain on the user's device
+- Uploaded photos remain on the user's device
+
+The bundled synthesizer recording of Jingle Bells is by Pracchia-78 and is marked public domain on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Anonimo_-_Jingle_Bells_(sintetizzatore).ogg).
 
 ## Live Demo
 
@@ -25,9 +28,7 @@ After enabling GitHub Pages, visit:
 
 ## Run Locally
 
-Open `index.html` directly in a browser.
-
-For a local server:
+Run it through a local server so the bundled audio asset loads correctly:
 
 ```powershell
 # From this project's folder:
@@ -42,12 +43,12 @@ Then visit `http://localhost:8000`.
 2. Choose one or more image files.
 3. Use **Add photos** to fill empty bells in one batch; extra photos beyond the ten bells are kept in the gift album. You can also add or replace a photo directly from any bell.
 4. Add recipient, sender and greeting details, or skip them entirely.
-5. Add an optional music file.
+5. Use **Play Santa's music** if your browser blocks autoplay.
 6. Select **Send to Santa**.
 7. Open the gift to view the cinematic slideshow or memory wall.
-8. Download a greeting card or use **Start over** to revise the experience.
+8. Download the slideshow video, or preview the collage and use **Adjust photo framing** to crop, zoom or rotate each photo before downloading.
 
-All selected photos and audio are processed locally using browser APIs. The project does not upload or store them on a server.
+Uploaded photos are processed locally using browser APIs and are never uploaded. The bundled background track is served with the site; include the `assets` folder when deploying.
 
 ## Deployment
 
