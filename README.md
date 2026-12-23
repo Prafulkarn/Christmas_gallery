@@ -48,10 +48,5 @@ Then visit `http://localhost:8000`.
 7. Open the gift to view the cinematic slideshow or memory wall.
 8. Download the slideshow video, or preview the collage and use **Adjust photo framing** to crop, zoom or rotate each photo before downloading.
 
-Uploaded photos are processed locally using browser APIs and are never uploaded. The bundled background track is served with the site; include the `assets` folder when deploying.
+For privacy : Uploaded photos are processed locally using browser APIs and are never uploaded. The bundled background track is served with the site; include the `assets` folder when deploying.
 
-## Deployment
-
-GitHub Pages is configured to publish the repository root from the `main` branch. Changes pushed to `main` are published automatically.
-
-To change the publishing source, open the repository's **Settings** > **Pages** page, select **Deploy from a branch**, then choose the branch and folder to publish.
