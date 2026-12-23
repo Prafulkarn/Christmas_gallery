@@ -990,6 +990,210 @@
     .crop-editor-controls input { width: 100%; accent-color: #f2d394; }
     .crop-editor-rotations .close-button { margin-top: 0; }
 
+    :root {
+      --ink: #0a1512;
+      --ink-soft: #14231d;
+      --ivory: #f4eddd;
+      --parchment: #d9cba9;
+      --gold: #cbb47f;
+      --pine: #183a2d;
+      --berry: #783b3c;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 50% 32%, rgba(39, 72, 56, .62), transparent 54%),
+        radial-gradient(ellipse at 50% 112%, rgba(158, 120, 67, .12), transparent 38%),
+        linear-gradient(145deg, #07120f, #0b1a15 52%, #050b09);
+    }
+
+    .intro-screen {
+      background:
+        linear-gradient(180deg, rgba(5, 13, 10, .5), rgba(5, 12, 9, .88)),
+        radial-gradient(ellipse at 50% 48%, rgba(26, 50, 38, .2), transparent 56%);
+      backdrop-filter: blur(2px);
+    }
+
+    .intro-screen::before {
+      width: min(780px, calc(100vw - 40px));
+      height: min(660px, calc(100vh - 40px));
+      border-color: rgba(223, 205, 164, .2);
+      border-radius: 2px;
+      box-shadow: 0 0 100px rgba(211, 170, 101, .05), inset 0 0 100px rgba(255, 255, 255, .012);
+    }
+
+    .intro-screen::after { color: #d7c18f; }
+    .intro-card { width: min(720px, 100%); }
+    .intro-card::before, .intro-card::after { width: 54px; }
+    .intro-mark {
+      margin-bottom: 22px;
+      color: #d8c28f;
+      font-size: 10px;
+      letter-spacing: .32em;
+    }
+    .intro-card h1 {
+      max-width: 680px;
+      color: #f3eddf;
+      font-size: clamp(40px, 6.5vw, 70px);
+      line-height: 1.04;
+      letter-spacing: -.045em;
+      text-shadow: 0 10px 36px #0009;
+    }
+    .intro-card p {
+      max-width: 460px;
+      color: #d0d2c8;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .intro-button {
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid #e2d0a3;
+      border-radius: 4px;
+      color: #17231b;
+      background: #d7c18f;
+      box-shadow: 0 8px 28px #0005;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .intro-button::after { content: "  →"; }
+    .intro-button:hover { background: #e4d3aa; }
+
+    .tree-hint {
+      gap: 16px;
+      padding: 12px 14px 12px 18px;
+      border-color: rgba(215, 193, 143, .22);
+      border-radius: 8px;
+      color: #eee7d6;
+      background: rgba(9, 22, 17, .9);
+      box-shadow: 0 12px 36px #0005, inset 0 1px rgba(255, 255, 255, .04);
+      animation: panel-arrive 1s .7s ease-out both;
+    }
+    .photo-count { color: #b9c0b4; }
+    .tree-bell { filter: drop-shadow(0 0 4px #e9ce8f88); }
+    .tree-bell:hover, .tree-bell:focus-visible { filter: drop-shadow(0 0 9px #fff0a8); }
+    .tree-bell.has-photo {
+      border-color: #dfc990;
+      box-shadow: 0 0 10px #d6bd7d77;
+    }
+
+    .primary-button, .music-button {
+      border-color: #dbc899;
+      border-radius: 5px;
+      color: #18231b;
+      background: #d3bd89;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .2);
+    }
+    .primary-button:hover, .music-button:hover:not(:disabled) { background: #e0cea0; }
+    .secondary-button, .close-button {
+      border-color: rgba(230, 222, 199, .2);
+      border-radius: 5px;
+      color: #e4e5da;
+      background: rgba(255, 255, 255, .045);
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .secondary-button:hover, .close-button:hover {
+      border-color: rgba(220, 200, 153, .5);
+      background: rgba(255, 255, 255, .09);
+    }
+
+    .music-control {
+      gap: 4px;
+      padding: 5px;
+      border-color: rgba(215, 193, 143, .2);
+      border-radius: 7px;
+      background: rgba(8, 19, 15, .82);
+      box-shadow: 0 8px 24px #0004;
+    }
+    .music-button {
+      min-height: 37px;
+      font-size: 11px;
+      letter-spacing: .025em;
+    }
+
+    .reveal { background: rgba(2, 8, 6, .78); }
+    .reveal-card {
+      border-color: rgba(215, 193, 143, .34);
+      border-radius: 14px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(185, 160, 103, .08), transparent 48%),
+        linear-gradient(150deg, #14251e, #0a1511 78%);
+      box-shadow: 0 24px 80px #000b;
+    }
+    .reveal-card::before, .reveal-card::after { display: none; }
+    .eyebrow { color: #d0b97f; font-size: 9px; letter-spacing: .24em; }
+    .reveal-card h2 { color: #f2ecde; font-weight: 500; letter-spacing: -.025em; }
+    .picker-copy { color: #c6cec3; }
+    .photo-drop-zone {
+      display: block;
+      border-color: rgba(215, 193, 143, .48);
+      border-radius: 8px;
+      background: rgba(4, 13, 9, .44);
+    }
+    .santa-dialog .reveal-card {
+      width: min(520px, 100%);
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-color: rgba(215, 193, 143, .45) transparent;
+      scrollbar-width: thin;
+    }
+    .santa-dialog .reveal-card::-webkit-scrollbar { width: 6px; }
+    .santa-dialog .reveal-card::-webkit-scrollbar-thumb { border-radius: 6px; background: rgba(215, 193, 143, .45); }
+    .santa-dialog .reveal-card::-webkit-scrollbar-track { background: transparent; }
+    .photo-drop-zone.dragover, .photo-drop-zone:focus-within {
+      border-color: #d7c18f;
+      background: rgba(24, 52, 39, .7);
+      box-shadow: 0 0 0 3px rgba(215, 193, 143, .12);
+    }
+    .photo-drop-main { color: #eee7d6; font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+    .photo-drop-sub { color: #b8c2b7; }
+    .personalization input, .personalization textarea {
+      border-color: rgba(230, 222, 199, .18);
+      border-radius: 5px;
+      background: rgba(4, 13, 9, .55);
+    }
+    .personalization input:focus, .personalization textarea:focus {
+      border-color: #cbb47f;
+      outline: 1px solid rgba(203, 180, 127, .25);
+    }
+
+    .photo-gallery-card {
+      border-color: rgba(215, 193, 143, .34);
+      background: linear-gradient(155deg, #14251e, #09140f 82%);
+    }
+    .slideshow {
+      border-color: rgba(215, 193, 143, .35);
+      border-radius: 10px;
+      background: linear-gradient(180deg, #101e18, #07100c);
+      box-shadow: 0 16px 48px #0008;
+    }
+    .slideshow-stage { background: #050b08; }
+    .slide-frame { border-color: rgba(231, 215, 176, .28); border-radius: 4px; }
+    .slide-nav { border-color: rgba(231, 215, 176, .35); background: rgba(7, 17, 12, .8); }
+    .slideshow-controls {
+      border-color: rgba(231, 215, 176, .15);
+      background: #0c1913;
+    }
+    .playback-button {
+      border-color: #d8c28f;
+      border-radius: 5px;
+      color: #18231b;
+      background: #d3bd89;
+      box-shadow: none;
+    }
+    .view-switch { border-color: rgba(230, 222, 199, .16); background: #07120d; }
+    .view-switch button.active { color: #18231b; background: #d3bd89; }
+    .collage-preview-card {
+      border-color: rgba(215, 193, 143, .35);
+      border-radius: 12px;
+      background: linear-gradient(155deg, #14251e, #09140f 82%);
+    }
+    .collage-preview-card h2 { color: #f2ecde; font-weight: 500; }
+
     @keyframes intro-arrive {
       from { opacity: 0; transform: translateY(24px); }
       to { opacity: 1; transform: translateY(0); }
@@ -1092,21 +1296,21 @@
   <section class="intro-screen" id="intro-screen" aria-labelledby="intro-title">
     <div class="intro-card">
       <div class="intro-mark">A Little Christmas Magic</div>
-      <h1 id="intro-title">Every picture tells a little Christmas story.</h1>
-      <p>Bring your favourite memories to the Christmas tree and let Santa turn them into something magical.</p>
-      <button class="intro-button" id="begin-magic" type="button">Begin the Magic</button>
+      <h1 id="intro-title">The moments that make Christmas yours.</h1>
+      <p>Gather your favourite photographs beneath the tree. A little keepsake, made just for someone you love.</p>
+      <button class="intro-button" id="begin-magic" type="button">Enter the Christmas room</button>
     </div>
   </section>
   <canvas id="sleigh-sky" aria-hidden="true"></canvas>
   <canvas id="winter" aria-label="A glowing Christmas tree beneath falling snow"></canvas>
   <div class="tree-bells" id="tree-bells" role="group" aria-label="Ring a bell to meet Santa"></div>
   <div class="tree-hint" id="tree-hint">
-    <div class="gallery-instructions">Tap a bell to upload your pictures
+    <div class="gallery-instructions">Choose a bell for a favourite memory
       <span class="photo-count" id="photo-count" aria-live="polite">No photos added yet</span>
     </div>
     <div class="hint-actions">
-      <button class="secondary-button" id="manage-photos" type="button">Add photos</button>
-      <button class="primary-button" id="generate-button" type="button" disabled>Send to Santa ✨</button>
+      <button class="secondary-button" id="manage-photos" type="button">Choose photos</button>
+      <button class="primary-button" id="generate-button" type="button" disabled>Prepare your gift</button>
     </div>
   </div>
   <aside class="music-control" aria-label="Background music controls">
